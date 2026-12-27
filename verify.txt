@@ -1,0 +1,17 @@
+{
+  "chain_groups": 18,
+  "completed_no": 7468,
+  "completed_yes": 1828,
+  "directions": 672,
+  "equal": 65,
+  "false_nearest_examples": 4,
+  "identity": 3133,
+  "incidences_compared": 342,
+  "negative": 6,
+  "nonzero_strict_hit": 508,
+  "optimal_trees": 45,
+  "orders": 2619,
+  "queries": 2262,
+  "trees": 500,
+  "witness": 6
+}

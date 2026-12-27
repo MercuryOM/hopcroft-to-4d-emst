@@ -1,0 +1,10 @@
+k 4 case no positive bound
+k 4 case tiny positive bound
+k 4 case yes incidence
+k 32 case no positive bound
+k 32 case tiny positive bound
+k 32 case yes incidence
+q 2 n 24 designated 16 largest tested marking 3
+q 3 n 81 designated 81 largest tested marking 15
+q 4 n 192 designated 256 largest tested marking 51
+PASS {'identity': 10078, 'trees': 3100, 'records': 18, 'designated': 353}
