@@ -1,5 +1,7 @@
 # Hopcroft’s problem reduces to exact Euclidean MST in four dimensions
 
+[Lean proof supplement](supplements/emst-lean/) for the ordinary four-dimensional EMST reduction in the v1.1 preprint. The formalization includes correctness and key expected-cost bounds. The random-bit and real-RAM implementation arguments remain on paper. The stronger variants are outside this verification.
+
 **MercuryOM · v1.1-preprint · Research preprint material, not peer reviewed**
 
 We reduce planar point-line incidence detection to exact Euclidean minimum spanning trees in four dimensions. The paper specifies the computation model, degeneracy handling and expected time transfer. The reduction alone gives no new general running-time exponent for either problem.

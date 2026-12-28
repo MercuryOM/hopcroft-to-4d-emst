@@ -1,0 +1,427 @@
+{
+  "version": "Lean (version 4.38.0-rc1, x86_64-w64-windows-gnu, commit 4b0b4e960f459d46bcc702df65fcda065cba602f, Release)",
+  "tools": {
+    "lean.exe": "dcc9d64914cd4a9fa844f6ae90d40501befae98e99d7c0cd0b52c318a851c29e",
+    "leanexport.exe": "4acbbbf767ffbc743da4622147cb787700d6bd6863493b7587d33f104fbfc22e",
+    "leanchecker.exe": "b710627f6698097896cb4372fd019e9259425da59fdbcb1b4d01d14fd539c9fc"
+  },
+  "sources": {
+    "Lift.lean": "228a4cde59071c670ef22ebb53d0f49526efd91e0fca50a4596620a563930189",
+    "Gap.lean": "5b9cd572635111bbe54db40e3a34146a723d89290cc4e10759fde67c6f20b993",
+    "Distinct.lean": "008c705b3d0a1760ff8f29e2627b54b2b2b981571f093760e8bfa7a21220f669",
+    "TreeCut.lean": "97f3f631ae1d5387ef3d476d1cdb710d7e8d04bb8c8359212b61f989d27cdb37",
+    "Partition.lean": "9d00b206cee3971fd0fd933bd7f760afcba10ed31045798b952cddfff917c83d",
+    "Query.lean": "c4b84970085ce39a67861fd4346de48958793be9b4b2b4b95fdc5b75ba10f60f",
+    "Interface.lean": "4ed23a3bda204f22694525b57d640178e39d3d4ee7567051c307d46b9475f540",
+    "Solve.lean": "6e4c94b230bffeeb6edb17b02740fd6ac1daa5a759fdf7a30bf834d462bb940a",
+    "Top.lean": "167fd48f600569e1487d4d6edf15d7650e3dfb1e504d5d487588f5336e031268",
+    "Records.lean": "2b6bcabff589f01e9cc761df655872122c420258a47103d2ffa04c76c69b442d",
+    "Average.lean": "f62a5afc07a0b6ef239e3a68d62ead5b2ac1b8d5a1655e6b29e59b6aa75bf58f",
+    "Rates.lean": "eca6564dd2f4755d19423e52c0ed99be396757e10fd01d767e7e8d5a0ee7e4e7",
+    "ProductMean.lean": "54c190113e4869aa54544e33b8f6fb143aac11d02a1204304004baafcbaa87e0",
+    "Meter.lean": "ee4d8905ce593d466022fd33178506a6225ef5aca342807a9b31c1d9b96a17ef",
+    "Randomized.lean": "bcc42c477debab35d18ffb2bd4730c003147e1569fdaf1d258d0fc7f415e786a",
+    "dev.py": "52bfe4d7308c4aad05182c5cc2e5367461ff02d889489daed388208f5db9ee32",
+    "audit.py": "4725404280bc2af7b97162f785b25134b4567ce93a6ce0b0006e9e57777338e3",
+    "lean-toolchain": "9a24d96915fcd0aaa4fdc838de01a049d84b453a0e9d5b58f039a25312f4d09f",
+    "dependencies.json": "fb192ecbf7e549e6095a22e9f2721eaf6dc706f5f1b15b4db521ad0cf31eaa07"
+  },
+  "deps": {
+    "aesop": "81b3292c3757f0e7ba906c9ddfd36aa22f6bccd6",
+    "batteries": "8002ef06ee5effdaac88429206cffe6a99bd5bfc",
+    "Cli": "9fa0fa47ad078749f0fb4d8de1ba707bf5bdda01",
+    "importGraph": "5367cb7fd6fc27cccab7924403700b02f1b04304",
+    "LeanSearchClient": "fe9ef9afdd6d2b6ac9d7923d4a9c7f3c217fb830",
+    "mathlib": "c27054354a5b5b5c99b64672e14ffaab7d8ba28b",
+    "plausible": "b6d76426a778d5a133956ce483e1f182583dd974",
+    "proofwidgets": "a4e31287812b336da4157acba693ada59c2db9f8",
+    "Qq": "4169ba6aae5abe976d4bebcbc72b1c5172e10cec"
+  },
+  "imports": {
+    "Lift": [
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "Gap": [
+      "Lift",
+      "Mathlib.Tactic.LinearCombination"
+    ],
+    "Distinct": [
+      "Gap"
+    ],
+    "TreeCut": [
+      "Lift",
+      "Mathlib.Tactic.Tauto",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Data.Finset.Card"
+    ],
+    "Partition": [
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Fintype.Prod"
+    ],
+    "Query": [
+      "Partition",
+      "Distinct",
+      "TreeCut",
+      "Mathlib.Data.Fintype.Sum"
+    ],
+    "Interface": [
+      "Query",
+      "Mathlib.Data.Fintype.Powerset"
+    ],
+    "Solve": [
+      "Query"
+    ],
+    "Top": [
+      "Solve"
+    ],
+    "Records": [
+      "Solve",
+      "Mathlib.Order.Interval.Finset.Fin",
+      "Mathlib.Data.Fintype.Perm",
+      "Mathlib.GroupTheory.Perm.Basic"
+    ],
+    "Average": [
+      "Records"
+    ],
+    "Rates": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "ProductMean": [
+      "Average",
+      "Rates",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Sigma"
+    ],
+    "Meter": [
+      "ProductMean"
+    ],
+    "Randomized": [
+      "Meter",
+      "Top"
+    ]
+  },
+  "targets": [
+    "EM.score_zero",
+    "EM.keep",
+    "EM.scale_inc",
+    "EM.disk",
+    "EM.identity",
+    "EM.estimates",
+    "EM.gap",
+    "EM.distinct",
+    "EM.exchange",
+    "EM.any_tree",
+    "EM.scan_ok",
+    "EM.query_size",
+    "EM.exists_optimal",
+    "EM.oracle_consistent",
+    "EM.tree_linear",
+    "EM.scan_iff",
+    "EM.lower",
+    "EM.upper",
+    "EM.covers",
+    "EM.all_pairs",
+    "EM.childNE",
+    "EM.child_sub",
+    "EM.scan_work",
+    "EM.shrink_size",
+    "EM.walk",
+    "EM.solve",
+    "EM.root_size",
+    "EM.decode_ok",
+    "EM.reduction",
+    "EM.iff_found",
+    "EM.harmonic_lt",
+    "EM.record_bound",
+    "EM.average_wins",
+    "EM.calls_bound",
+    "EM.avg_lt",
+    "EM.recurrence_step",
+    "EM.marginal",
+    "EM.record_cost",
+    "EM.joint_cost",
+    "EM.invoice_bound",
+    "EM.invoice_total",
+    "EM.absorb",
+    "EM.transfer_big",
+    "EM.transfer_little",
+    "EM.budget_recur",
+    "EM.simulate",
+    "EM.randomized_reduction"
+  ],
+  "isolated": "run-0qzyqhtq",
+  "build": {
+    "Lift": "1aa650645308579bd9d76b86e5b32e789babffca724f10a0e0be2d7fd3483b3d",
+    "Gap": "3c6967e43541e333c40d7f96331b5eca61b3e4e0f04ba6b97fab248892f37b6e",
+    "Distinct": "a675c1fd78d7ef47b958b99f536756268e8efc6c834900f1f85b7714ab0e81aa",
+    "TreeCut": "16805fc4e3fc085c497644a817e365a85c80d56c8875d068bcced2535f38aec4",
+    "Partition": "ff6fa6284de12321f1f782d024fc551b37f6d63f5173f02e9f8b266dcd8a4088",
+    "Query": "373a07519fe99a7e06e3f8245e693e9081d96e02da26c9620c9ab3c025ff5139",
+    "Interface": "b533cf45e37caa4b4e822423803164ff3385b33ec108beb4a44724a84292f9d5",
+    "Solve": "4edc4b93e2cfe121fa2e9bb4e11efbc2e0556910eae0150ecf72a778ac8b956a",
+    "Top": "d9a8fdd2fff26abbec9808e5432caecbc5502964992937ba5b4fda807976bc16",
+    "Records": "8eab3bd2d5db911cb7cae1c2a0ae981f83624f0b956c321cc89096e5109e8c3b",
+    "Average": "2701e02eb183392808dae86c52dd023ad4f78f10243afe4a86c4d3b6afed98cd",
+    "Rates": "0b5f004eda6968cc8220b75695c1ec65f461d409322e2ba6ae06b7de05a33e59",
+    "ProductMean": "78edee0f46884c5976d8c4dd8d1fa0ba143737d12e729d31f0dd333081f9b361",
+    "Meter": "bba280f90be5d777dbc02996e5392195f68d8393b38696043f1aaa180558127d",
+    "Randomized": "4e3a053eef732ccf9e35f8fec0bc138206bdcb7b572f2186984c2568254d7d18",
+    "Inspect": "d8dc4d07b9668f5e26f079570deacc9a63d05e99a901924beba823a28d43dbb5"
+  },
+  "axioms": {
+    "EM.score_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.keep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.scale_inc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.disk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.estimates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.any_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.scan_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.query_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.exists_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.oracle_consistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.tree_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.scan_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.all_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.childNE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.child_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.scan_work": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.shrink_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.solve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.root_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.decode_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.iff_found": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.harmonic_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.record_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.average_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.calls_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.avg_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.recurrence_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.record_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.joint_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.invoice_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.invoice_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.absorb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.transfer_big": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.transfer_little": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.budget_recur": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.simulate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EM.randomized_reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "modules": 4100,
+  "manifest": "89418f8ee58053aad3bc22147d8c70f6a0c4e4366cacd925653d727b1ff97d94",
+  "exportBytes": 90115400,
+  "exportSHA256": "d2c144a64c21f6a4942eb7f7411943ba1fba83117a410bc5e418cd0aaa8e2118",
+  "replay": "leanchecker.exe --from-export proof.jsonl",
+  "exitCode": 0,
+  "seconds": 92.09
+}

@@ -1,0 +1,148 @@
+EM.score_zero (p : EM.V) (l : EM.Line) : EM.score p l = 0 ↔ EM.inc p l
+'EM.score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.keep {p : EM.V} {l : EM.Line} (hp : EM.sq p ≤ 1) (h : EM.inc p l) : EM.good l
+'EM.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.scale_inc {s : ℝ} (hs : 0 < s) (p : EM.V) (l : EM.Line) : EM.inc (EM.scaleP s p) (EM.scaleL s l) ↔ EM.inc p l
+'EM.scale_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.disk {s : ℝ} {p : EM.V} (hs : |p.1| + |p.2| < s) : EM.sq (EM.scaleP s p) ≤ 1
+'EM.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.identity (p : EM.V) (l : EM.Line) (a b : ℝ) {t : ℝ} (ht : 0 < t) :
+  EM.D (EM.red t a p) (EM.blue t b l) - 1 / (4 * t ^ 2) =
+    EM.score p l + t ^ 2 * (EM.dot (EM.diff a b l) (EM.angle l) + EM.sq (EM.err t a b p l))
+'EM.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.estimates {p : EM.V} {l : EM.Line} {a b t : ℝ} (hp : EM.sq p ≤ 1) (hl : EM.good l) (ha : EM.label a)
+  (hb : EM.label b) (ht : t ^ 2 ≤ 1 / 256) :
+  -2 ≤ EM.dot (EM.diff a b l) (EM.angle l) + EM.sq (EM.err t a b p l) ∧
+    EM.dot (EM.diff a b l) (EM.angle l) + EM.sq (EM.err t a b p l) ≤ 12
+'EM.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.gap {p : EM.V} {l : EM.Line} {a b L t : ℝ} (hp : EM.sq p ≤ 1) (hl : EM.good l) (ha : EM.label a) (hb : EM.label b)
+  (hL : 0 < L) (h1 : L ≤ 1) (ht : 0 < t) (hs : t ≤ L / 16) :
+  have d := EM.D (EM.shrink (EM.radius t L) (EM.red t a p)) (EM.shrink (EM.radius t L) (EM.blue t b l));
+  (d ≤ 1 → EM.score p l < L) ∧ (1 ≤ d → L / 4 < EM.score p l)
+'EM.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.distinct {α β : Type} (d : EM.Data α β) (C : EM.Block α β) {L : ℝ} (lo : 0 < L) (hi : L ≤ 1) :
+  Function.Injective (EM.site d C L)
+'EM.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.exchange {X : Type} {E : EM.Edges X} (h : EM.spans E) (x y : X) (c : X → Prop) (diff : c x ≠ c y) :
+  ∃ f ∈ E, c f.1 ≠ c f.2 ∧ EM.spans (insert (x, y) (Finset.erase E f))
+'EM.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.any_tree {X : Type} {s : X → EM.Site} {E : EM.Edges X} (h : EM.optimal s E) (c : X → Prop) (x y : X)
+  (diff : c x ≠ c y) : ∃ f ∈ E, c f.1 ≠ c f.2 ∧ EM.D (s f.1) (s f.2) ≤ EM.D (s x) (s y)
+'EM.any_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.scan_ok {α β : Type} (d : EM.Data α β) (C : EM.Block α β) {L : ℝ} (lo : 0 < L) (hi : L ≤ 1)
+  {E : EM.Edges (EM.Vert C)} (opt : EM.optimal (EM.site d C L) E) : EM.Answer d C L (EM.scanTree C (EM.site d C L) E)
+'EM.scan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.query_size {α β : Type} (C : EM.Block α β) : Fintype.card (EM.Vert C) = EM.size C
+'EM.query_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.exists_optimal {X : Type} [Fintype X] (s : X → EM.Site) : ∃ E, EM.optimal s E
+'EM.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.oracle_consistent : Nonempty EM.Oracle
+'EM.oracle_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.tree_linear {X : Type} [Fintype X] {E : EM.Edges X} (h : EM.tree E) : Finset.card E ≤ Fintype.card X
+'EM.tree_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.scan_iff {X : Type} (s : X → EM.Site) (c : X → Prop) {E : EM.Edges X} (h : EM.optimal s E) (test : ℝ → Prop)
+  (mono : ∀ (x y : ℝ), x ≤ y → test y → test x) :
+  (∃ f ∈ E, c f.1 ≠ c f.2 ∧ test (EM.D (s f.1) (s f.2))) ↔ ∃ x y, c x ≠ c y ∧ test (EM.D (s x) (s y))
+'EM.scan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.lower {α : Type} (s : Finset α) (i : EM.GroupID) : s.card / 32 ≤ (EM.part s i).card
+'EM.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.upper {α : Type} (s : Finset α) (i : EM.GroupID) : (EM.part s i).card ≤ (s.card + 31) / 32
+'EM.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.covers {α : Type} (s : Finset α) {x : α} (hx : x ∈ s) : ∃ i, x ∈ EM.part s i
+'EM.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.all_pairs {α β : Type} (b : EM.Block α β) (π : EM.Order) {x : α × β} (hx : x ∈ EM.pairs b) :
+  ∃ i, x ∈ EM.pairs (EM.child b (π i))
+'EM.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.childNE {α β : Type} {b : EM.Block α β} (h : EM.large b) (i : EM.Slot) : (EM.pairs (EM.child b i)).Nonempty
+'EM.childNE' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.child_sub {α β : Type} (b : EM.Block α β) (i : EM.Slot) : EM.pairs (EM.child b i) ⊆ EM.pairs b
+'EM.child_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.scan_work {α β : Type} (b : EM.Block α β) (h : ¬EM.large b) : (EM.pairs b).card ≤ 31 * EM.size b
+'EM.scan_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.shrink_size {α β : Type} {b : EM.Block α β} (h : EM.large b) (i : EM.Slot) :
+  EM.size (EM.child b i) ≤ EM.size b / 16 ∧ EM.size b / 16 < EM.size b
+'EM.shrink_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.walk {α β : Type} (d : EM.Data α β) (C : EM.Block α β) (h : EM.large C) (π : EM.Order) (o : EM.Oracle)
+  (subcall : (i : EM.Slot) → EM.Result d (EM.child C i)) (j : ℕ) (L : ℝ) (lo : 0 < L) (hi : L ≤ 1)
+  (inv : EM.prior d C π j L) : EM.Trace d C h π j
+'EM.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.solve {α β : Type} (d : EM.Data α β) (o : EM.Oracle) (shuffle : EM.Block α β → EM.Order) (b : EM.Block α β) :
+  EM.Result d b
+'EM.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.root_size {n m : ℕ} (P : Fin n → EM.V) (A : Fin m → EM.Line) : EM.size (EM.rootBlock P A) ≤ n + m
+'EM.root_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.decode_ok {n m : ℕ} (P : Fin n → EM.V) (A : Fin m → EM.Line) (r : EM.Result (EM.prepare P A) (EM.rootBlock P A)) :
+  EM.Correct P A (EM.decode P A r)
+'EM.decode_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.reduction {n m : ℕ} (P : Fin n → EM.V) (A : Fin m → EM.Line) (o : EM.Oracle)
+  (shuffle : EM.Block (Fin n) (EM.Kept P A) → EM.Order) : EM.Correct P A (EM.hopcroft P A o shuffle)
+'EM.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.iff_found {n m : ℕ} (P : Fin n → EM.V) (A : Fin m → EM.Line) (o : EM.Oracle)
+  (shuffle : EM.Block (Fin n) (EM.Kept P A) → EM.Order) :
+  (∃ z, EM.hopcroft P A o shuffle = some z) ↔ ∃ i j, EM.inc (P i) (A j)
+'EM.iff_found' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.harmonic_lt : EM.H 1024 < 8
+'EM.harmonic_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.record_bound {n : ℕ} (v : Fin n → ℝ) (j : Fin n) :
+  (∑ π, if EM.record v π j then 1 else 0) ≤ ↑(Fintype.card (EM.PermN n)) * (1 / (↑↑j + 1))
+'EM.record_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.average_wins {n : ℕ} (v : Fin n → ℝ) : EM.avg (EM.wins v) ≤ EM.H n
+'EM.average_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.calls_bound {α β : Type} {d : EM.Data α β} {C : EM.Block α β} {h : EM.large C} {π : EM.Order} {j : ℕ}
+  (t : EM.Trace d C h π j) : ↑t.calls.length ≤ EM.wins (EM.minima d C h) π
+'EM.calls_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.avg_lt {n : ℕ} (v : Fin n → ℝ) (f : EM.PermN n → ℝ) (le : ∀ (π : EM.PermN n), f π ≤ EM.wins v π) (h8 : EM.H n < 8) :
+  EM.avg f < 8
+'EM.avg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.recurrence_step {α β : Type} {d : EM.Data α β} {C : EM.Block α β} {h : EM.large C}
+  (t : (π : EM.Order) → EM.Trace d C h π 0) (q sub : EM.Order → EM.Slot → ℝ) {A T S : ℝ} (hs : 0 ≤ S)
+  (ht : ∀ (π : EM.Order) (j : EM.Slot), q π j ≤ T) (hc : ∀ (π : EM.Order), ∀ j ∈ (t π).calls, sub π j ≤ S) :
+  (EM.avg fun π => A + ∑ j, q π j + ∑ j ∈ (t π).calls.toFinset, sub π j) ≤ A + 1024 * T + 8 * S
+'EM.recurrence_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.marginal {I : Type} [Fintype I] [DecidableEq I] (W : I → Type) [(i : I) → Fintype (W i)] [∀ (i : I), Nonempty (W i)]
+  (i : I) (f : W i → ℝ) : (EM.mean fun ω => f (ω i)) = EM.mean f
+'EM.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.record_cost {n : ℕ} {v : Fin n → ℝ} (π : EM.PermN n) (W : Fin n → Type) [(i : Fin n) → Fintype (W i)]
+  [∀ (i : Fin n), Nonempty (W i)] (cost : (i : Fin n) → W i → ℝ) (nonneg : ∀ (i : Fin n) (w : W i), 0 ≤ cost i w)
+  (calls : ((k : Fin n) → W k) → Finset (Fin n)) (paid : ∀ (ω : (k : Fin n) → W k), ∀ j ∈ calls ω, EM.record v π j)
+  {S : ℝ} (hs : ∀ (i : Fin n), EM.mean (cost i) ≤ S) :
+  (EM.mean fun ω => ∑ j ∈ calls ω, cost (π j) (ω (π j))) ≤ EM.wins v π * S
+'EM.record_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.joint_cost {n : ℕ} (v : Fin n → ℝ) (h8 : EM.H n < 8) (W : Fin n → Type) [(i : Fin n) → Fintype (W i)]
+  [∀ (i : Fin n), Nonempty (W i)] (cost : (i : Fin n) → W i → ℝ) (nonneg : ∀ (i : Fin n) (w : W i), 0 ≤ cost i w)
+  (calls : EM.PermN n → ((k : Fin n) → W k) → Finset (Fin n))
+  (paid : ∀ (π : EM.PermN n) (ω : (k : Fin n) → W k), ∀ j ∈ calls π ω, EM.record v π j) (A S : ℝ) (posS : 0 ≤ S)
+  (hs : ∀ (i : Fin n), EM.mean (cost i) ≤ S) :
+  (EM.mean fun x => A + ∑ j ∈ calls x.1 x.2, cost (x.1 j) (x.2 (x.1 j))) ≤ A + 8 * S
+'EM.joint_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.invoice_bound {α β : Type} {T : ℕ → ℝ} {d : EM.Data α β} {C : EM.Block α β} {h : EM.large C} {π : EM.Order}
+  (tm : EM.Meter T) (ht : ∀ (i : ℕ), 0 ≤ T i) {n : ℕ} (sz : EM.size C ≤ n) (t : EM.Trace d C h π 0) (i : EM.Slot) :
+  0 ≤ EM.invoice tm t i ∧ EM.invoice tm t i ≤ EM.peak T (n / 16)
+'EM.invoice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.invoice_total {α β : Type} {T : ℕ → ℝ} {d : EM.Data α β} {C : EM.Block α β} {h : EM.large C} {π : EM.Order}
+  (tm : EM.Meter T) (ht : ∀ (i : ℕ), 0 ≤ T i) {n : ℕ} (sz : EM.size C ≤ n) (t : EM.Trace d C h π 0) :
+  0 ≤ ∑ i, EM.invoice tm t i ∧ ∑ i, EM.invoice tm t i ≤ 1024 * EM.peak T (n / 16)
+'EM.invoice_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.absorb {S T : ℕ → ℝ} {R a c e : ℝ} (recur : EM.Recurrence S T R) (ha : 1 ≤ a) (hc : 0 ≤ c) (he : 0 < e)
+  (h : ∀ᶠ (n : ℕ) in Filter.atTop, T n ≤ e * EM.rate a c n) :
+  ∃ B, 0 < B ∧ ∀ (n : ℕ), 1 ≤ n → S n ≤ B * ↑n + 2048 * e * EM.rate a c n
+'EM.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.transfer_big {S T : ℕ → ℝ} {R a c : ℝ} (recur : EM.Recurrence S T R) (ha : 1 ≤ a) (hc : 0 ≤ c)
+  (h : EM.Big T (EM.rate a c)) : EM.Big S (EM.rate a c)
+'EM.transfer_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.transfer_little {S T : ℕ → ℝ} {R a : ℝ} (recur : EM.Recurrence S T R) (ha : 1 < a)
+  (h : EM.Little T fun n => ↑n ^ a) : EM.Little S fun n => ↑n ^ a
+'EM.transfer_little' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.budget_recur {R : ℝ} (hr : 0 ≤ R) (T : ℕ → ℝ) : EM.Recurrence (EM.budget R T) T (2 * R)
+'EM.budget_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.simulate {α β : Type} (d : EM.Data α β) {R : ℝ} {T : ℕ → ℝ} (o : EM.Oracle) (tm : EM.Meter T) (hr : 0 ≤ R)
+  (ht : ∀ (i : ℕ), 0 ≤ T i) (k : ℕ) (b : EM.Block α β) (sz : EM.size b ≤ k) : EM.Trial d b (EM.budget R T k)
+'EM.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EM.randomized_reduction {R : ℝ} {T : ℕ → ℝ} {a c : ℝ} (ha : 1 ≤ a) (hc : 0 ≤ c) (o : EM.Oracle) (tm : EM.Meter T)
+  (hr : 0 ≤ R) (ht : ∀ (i : ℕ), 0 ≤ T i) :
+  (∀ {u v : ℕ} (P : Fin u → EM.V) (A : Fin v → EM.Line),
+      have run := EM.simulate (EM.prepare P A) o tm hr ht (u + v) (EM.rootBlock P A) ⋯;
+      (∀ (w : run.Ω), EM.Correct P A (EM.decode P A (run.result w))) ∧ EM.mean run.charge ≤ EM.budget R T (u + v)) ∧
+    (EM.Big T (EM.rate a c) → EM.Big (EM.budget R T) (EM.rate a c)) ∧
+      ((EM.Little T fun n => ↑n ^ (4 / 3)) → EM.Little (EM.budget R T) fun n => ↑n ^ (4 / 3))
+'EM.randomized_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
