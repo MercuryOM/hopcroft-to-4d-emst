@@ -1,5 +1,20 @@
 # Hopcroft’s problem reduces to exact Euclidean MST in four dimensions
 
+**MercuryOM · v1.1-preprint · Research preprint material, not peer reviewed**
+
+We reduce planar point-line incidence detection to exact Euclidean minimum spanning trees in four dimensions. The paper specifies the computation model, degeneracy handling and expected time transfer. The reduction alone gives no new general running-time exponent for either problem.
+
+- EMST · [English paper](preprints/v1.1-preprint/emst.pdf) · [Source and reproducibility files](preprints/v1.1-preprint/EMST-source.zip)
+- [SHA-256 checksums](preprints/v1.1-preprint/SHA256SUMS.txt)
+
+AI systems contributed to mathematical exploration, implementation, drafting and internal checks. All rights reserved for original work.
+
+---
+
+## Earlier materials and version history
+
+### Hopcroft’s problem reduces to exact Euclidean MST in four dimensions
+
 **MercuryOM · Research draft v1.0 · 27 December 2026**
 
 Given planar points and lines with arbitrary real coordinates, can we decide whether a point lies on a line? We give a randomized reduction to computing an exact Euclidean minimum spanning tree (EMST) in four dimensions. It also works with bichromatic closest pair or a fixed unit-distance threshold oracle.
